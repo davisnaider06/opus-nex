@@ -14,10 +14,8 @@ const wa = (m: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m
 
 function Mark({ size = 22 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="27" fill="none" stroke="#F8FAFC" strokeWidth="3" />
-      <path d="M22 44V20l20 24V20" fill="none" stroke="#F8FAFC" strokeWidth="3.6" strokeLinejoin="round" />
-      <circle cx="49" cy="47" r="4" fill="#00C2FF" />
+    <svg width={size * 1.5} height={size} viewBox="120 140 1080 720" aria-hidden="true">
+      <circle cx="418" cy="500" r="229" fill="none" stroke="#F8FAFC" strokeWidth="86"/><path d="M604 215a43 43 0 0 1 86 0V500h-86z" fill="#F8FAFC"/><path d="M640 190L1007 645 1007 790 690 355 690 215z" fill="#F8FAFC"/><rect x="1007" y="250" width="86" height="540" fill="#F8FAFC"/><rect x="935" y="169" width="228" height="43" fill="#F8FAFC"/><rect x="962" y="233" width="176" height="43" fill="#F8FAFC"/><rect x="964" y="726" width="174" height="44" fill="#F8FAFC"/><rect x="938" y="790" width="227" height="43" fill="#F8FAFC"/><circle cx="649" cy="500" r="38" fill="#00C2FF"/>
     </svg>
   );
 }
