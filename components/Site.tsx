@@ -214,7 +214,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <a href="/pt" hrefLang="pt-BR" onClick={() => setLang("pt")} className={`px-1 ${lang === "pt" ? "text-pure" : "text-tech"}`}>PT</a>
             <a href="/en" hrefLang="en" onClick={() => setLang("en")} className={`px-1 ${lang === "en" ? "text-pure" : "text-tech"}`}>EN</a>
           </div>
-          <a href={wa(t.final.msg)} target="_blank" rel="noopener" className="whitespace-nowrap rounded-full bg-pure px-4 py-2 text-[13px] font-medium text-ink transition-shadow hover:shadow-[0_0_24px_rgba(0,194,255,.6)]">{t.nav.cta}</a>
+          <a href="/form" className="whitespace-nowrap rounded-full bg-pure px-4 py-2 text-[13px] font-medium text-ink transition-shadow hover:shadow-[0_0_24px_rgba(0,194,255,.6)]">{t.nav.cta}</a>
         </nav>
       </header>
 
@@ -226,7 +226,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <h1 className="head text-[clamp(44px,6.6vw,108px)] leading-[0.98]" style={{ perspective: "800px" }}><Lines lines={t.hero.title} /></h1>
             <p className="fade mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pure/75">{t.hero.sub}</p>
             <div className="fade mt-8 flex justify-center gap-3">
-              <a href={wa(t.final.msg)} target="_blank" rel="noopener" className={btnPri}>{t.hero.cta}</a>
+              <a href="/form" className={btnPri}>{t.hero.cta}</a>
               <a href="#" className={btnSec}>{t.hero.cta2}</a>
             </div>
           </div>
@@ -373,7 +373,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <div className="mt-auto pb-[26vh] md:pb-[17vh]">
               <p className="fade mx-auto max-w-[30rem] text-[16px] leading-relaxed text-pure/75">{t.final.sub}</p>
               <div className="fade mt-6 flex justify-center gap-3">
-                <a href={wa(t.final.msg)} target="_blank" rel="noopener" className={btnPri}>{t.final.cta}</a>
+                <a href="/form" className={btnPri}>{t.final.cta}</a>
                 <a href={`mailto:${EMAIL}`} className={btnSec}>{t.final.cta2}</a>
               </div>
             </div>
