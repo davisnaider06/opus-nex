@@ -43,8 +43,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
 
 /* v8 — títulos com presença */
-.head { font-family: 'Manrope Variable', system-ui, sans-serif; font-weight: 650; letter-spacing: -0.04em; }
-body { font-family: 'Inter Variable', system-ui, sans-serif; }
+.head { font-family: 'Space Grotesk Variable', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; }
+body { font-family: 'Geist Variable', system-ui, sans-serif; }
 .grad { background-image: linear-gradient(180deg, #ffffff 30%, #b9dcff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-cyan { background-image: linear-gradient(90deg, #7fe3ff 0%, #00c2ff 45%, #8f7bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 24px rgba(0,194,255,.35)); }
 .chip { display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(255,255,255,.12); background-color: rgba(255,255,255,.04); backdrop-filter: blur(12px); border-radius:999px; padding:.45rem .9rem; }
@@ -61,3 +61,32 @@ body { font-family: 'Inter Variable', system-ui, sans-serif; }
 .glass { border:1px solid rgba(255,255,255,.12); background-image: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 60%, rgba(0,194,255,.05)); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 20px 60px rgba(0,0,0,.35); }
 @keyframes marq { to { transform: translateX(-50%); } }
 .marq { animation: marq 40s linear infinite; }
+
+/* mascotes dos agentes: cada um com um jeito de se mexer (propriedades individuais, para não brigar com o GSAP) */
+.mascot { transform-origin: 50% 100%; will-change: translate, rotate, scale; }
+.mascot-milo { animation: milo 2.6s cubic-bezier(.45,0,.55,1) infinite; }
+.mascot-postit { animation: postit 3.2s ease-in-out infinite; }
+.mascot-adam { animation: adam 3s ease-in-out infinite; }
+@keyframes milo {
+  0%, 100% { translate: 0 0; scale: 1 1; rotate: 0deg; }
+  18% { translate: 0 0; scale: 1.06 .92; }
+  38% { translate: 0 -26px; scale: .95 1.06; rotate: -4deg; }
+  58% { translate: 0 0; scale: 1.08 .9; rotate: 3deg; }
+  72% { scale: .98 1.03; rotate: 0deg; }
+}
+@keyframes postit {
+  0%, 100% { rotate: -3deg; translate: 0 0; }
+  25% { rotate: 4deg; translate: 0 -8px; }
+  50% { rotate: -2deg; translate: 0 0; }
+  75% { rotate: 5deg; translate: 0 -10px; }
+}
+@keyframes adam {
+  0%, 100% { rotate: 0deg; translate: 0 0; scale: 1; }
+  20% { rotate: -7deg; }
+  40% { rotate: 6deg; translate: 0 -14px; scale: 1.02; }
+  55% { rotate: 0deg; translate: 0 0; scale: 1; }
+  75% { rotate: 3deg; translate: 0 -6px; }
+}
+.mascot-shadow { animation: mshadow 2.8s ease-in-out infinite; }
+@keyframes mshadow { 0%,100% { opacity: .55; scale: 1; } 40% { opacity: .3; scale: .78; } }
+@media (prefers-reduced-motion: reduce) { .mascot, .mascot-shadow { animation: none; } }

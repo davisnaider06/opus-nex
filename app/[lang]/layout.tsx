@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Silkscreen, DM_Sans, IBM_Plex_Mono } from "next/font/google";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/geist";
 import { notFound } from "next/navigation";
 import { BRAND, langs, text, type Lang } from "@/content/site";
 import "../globals.css";

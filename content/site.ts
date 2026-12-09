@@ -9,20 +9,19 @@ export type Lang = "pt" | "en";
 export const langs: Lang[] = ["pt", "en"];
 
 // cores de cada card (gradientes iridescentes gerados em CSS enquanto não há imagem do projeto)
-export type Work = { name: string; kind: string; year: string; tags: string[]; hues: [string, string, string] };
+export type Work = { name: string; kind: string; year: string; tags: string[]; hues: [string, string, string]; url: string };
 
 const works = (pt: boolean): Work[] => [
-  { name: "INSERT", kind: pt ? "Site para produtora com IA" : "Website for an AI studio", year: "2026", tags: ["Next.js", "GSAP", pt ? "Vídeo" : "Video"], hues: ["#2b7bff", "#00e1ff", "#0a0f3d"] },
-  { name: "Tarsis Santana", kind: pt ? "Portfólio imersivo de filmmaker" : "Immersive filmmaker portfolio", year: "2026", tags: ["WebGL", "Scroll", "i18n"], hues: ["#ff8a3d", "#ffd36e", "#3b1206"] },
-  { name: "iBarber", kind: pt ? "SaaS de agendamento" : "Booking SaaS", year: "2026", tags: ["SaaS", "PWA", pt ? "Pagamentos" : "Payments"], hues: ["#ff3d7f", "#ffb0d0", "#2a0614"] },
-  { name: "RevOps", kind: pt ? "CRM e PDV" : "CRM and POS", year: "2026", tags: ["CRM", "PDV", "Fastify"], hues: ["#7a5cff", "#c9b8ff", "#120a33"] },
-  { name: pt ? "Agente de Reels" : "Reels Agent", kind: pt ? "Agente de IA para Instagram" : "AI agent for Instagram", year: "2026", tags: ["Claude", "Higgsfield", "Telegram"], hues: ["#00ffa3", "#b7ffe6", "#03241a"] },
-  { name: "Atlas Hub", kind: pt ? "Plataforma de gestão" : "Management platform", year: "2026", tags: ["Dashboard", "Clerk", "Postgres"], hues: ["#c04dff", "#ff8af0", "#1c0533"] },
+  { name: "INSERT", kind: pt ? "Site para produtora com IA" : "Website for an AI studio", year: "2026", tags: ["Next.js", "GSAP", pt ? "Vídeo" : "Video"], hues: ["#2b7bff", "#00e1ff", "#0a0f3d"], url: "https://insertfilm.com" },
+  { name: "Tarsis Santana", kind: pt ? "Portfólio imersivo de filmmaker" : "Immersive filmmaker portfolio", year: "2026", tags: ["WebGL", "Scroll", "i18n"], hues: ["#ff8a3d", "#ffd36e", "#3b1206"], url: "https://tarsisstana.com" },
+  { name: "iBarber", kind: pt ? "SaaS de agendamento" : "Booking SaaS", year: "2026", tags: ["SaaS", "PWA", pt ? "Pagamentos" : "Payments"], hues: ["#ff3d7f", "#ffb0d0", "#2a0614"], url: "https://evolutech-three.vercel.app/" },
+  { name: "RevOps", kind: pt ? "CRM e PDV" : "CRM and POS", year: "2026", tags: ["CRM", "PDV", "Fastify"], hues: ["#7a5cff", "#c9b8ff", "#120a33"], url: pt ? "/pt/revops" : "/en/revops" },
+  { name: "Atlas Hub", kind: pt ? "Plataforma de gestão" : "Management platform", year: "2026", tags: ["Dashboard", "Clerk", "Postgres"], hues: ["#c04dff", "#ff8af0", "#1c0533"], url: "https://atlas-ten-smoky.vercel.app/" },
 ];
 
 const pt = {
   meta: {
-    title: `${BRAND} — AI Agency | Experiências digitais inteligentes`,
+    title: `${BRAND} | AI Agency. Experiências digitais inteligentes`,
     description: "Opus Nex é uma AI Agency. Criamos sites imersivos, SaaS e agentes de IA sob medida para negócios de qualquer nicho.",
   },
   nav: { work: "Trabalhos", lab: "Lab", about: "Sobre", contact: "Contato", cta: "Vamos conversar" },
@@ -59,7 +58,7 @@ type Dict = typeof pt;
 
 const en: Dict = {
   meta: {
-    title: `${BRAND} — AI Agency | Tecnologia que redefine a forma de interagir`,
+    title: `${BRAND} | AI Agency. Technology that redefines interaction`,
     description: "Opus Nex is an AI Agency. We build immersive websites, SaaS and custom AI agents for businesses in any niche.",
   },
   nav: { work: "Work", lab: "Lab", about: "About", contact: "Contact", cta: "Let's talk" },

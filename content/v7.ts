@@ -2,7 +2,7 @@ import type { Lang } from "./site";
 
 // Textos da v7 (estrutura do vídeo de referência, conteúdo da Opus Nex)
 const pt = {
-  nav: { links: ["Serviços", "Lab", "Projetos", "Contato"], cta: "Vamos conversar" },
+  nav: { links: ["Serviços", "Agentes", "Projetos", "Contato"], cta: "Vamos conversar" },
   rail: ["Início", "DNA", "Serviços", "Foco", "Contato"],
   scroll: "Role para explorar",
   hero: {
@@ -18,15 +18,37 @@ const pt = {
     cards: [
       { n: "24/7", t: "Agentes de IA", d: "Atendem, qualificam e executam enquanto você dorme." },
       { n: "WebGL", t: "Sites imersivos", d: "Experiências 3D que fazem a marca ser lembrada." },
-      { n: "06", t: "Projetos no portfólio", d: "Sites, SaaS e agentes no ar, rodando de verdade." },
+      { n: "05", t: "Projetos no portfólio", d: "Sites e SaaS no ar, rodando de verdade." },
     ],
   },
   growth: {
     tag: "Intelligence · Creation · Evolution",
-    title: ["Tudo gira em torno de", "uma coisa — o seu", "*crescimento"],
+    title: ["Tudo gira em torno de", "uma coisa: o seu", "*crescimento"],
     body: "Cada site, agente e automação que entregamos tem um objetivo só: fazer sua operação vender mais e trabalhar menos.",
     cta: "Falar no WhatsApp",
     cta2: "Nossos serviços",
+  },
+  agents: {
+    tag: "Agentes Opus Nex",
+    title: ["Conheça o time", "*que nunca dorme"],
+    sub: "Três agentes de IA prontos para entrar na sua operação. Clique em cada um para ver o que ele faz.",
+    open: "Ver o que faz",
+    close: "Fechar",
+    cta: "Quero esse agente",
+    items: [
+      { id: "milo", name: "Milo", role: "Atendente no WhatsApp", color: "#38e27b", img: "/agents/milo.webp",
+        short: "Responde, qualifica e agenda no WhatsApp, 24 horas por dia.",
+        text: "O Milo atende seus clientes no WhatsApp a qualquer hora. Ele responde dúvidas com base nas informações do seu negócio, entende o que a pessoa precisa, qualifica o lead, agenda horários e passa a conversa para alguém do time quando precisa de um humano.",
+        points: ["Atendimento 24/7 com o tom da sua marca", "Qualificação de leads e agendamento", "Passa para um humano quando precisa", "Histórico de cada conversa"] },
+      { id: "postit", name: "Postit", role: "Marketing e produção de conteúdo", color: "#3d8bff", img: "/agents/postit.webp",
+        short: "Planeja, escreve e produz conteúdo para as suas redes.",
+        text: "O Postit cuida do seu marketing de conteúdo. Ele monta o calendário de posts, escreve legendas e roteiros, cria carrosséis e reels a partir das suas ideias e mantém a identidade da marca em tudo o que publica.",
+        points: ["Calendário de conteúdo do mês", "Legendas, roteiros e carrosséis", "Reels a partir de um briefing simples", "Sempre na identidade da marca"] },
+      { id: "adam", name: "Adam", role: "Agente financeiro", color: "#f1e6d2", img: "/agents/adam.webp",
+        short: "Organiza o caixa, cobra no prazo e mostra para onde vai o dinheiro.",
+        text: "O Adam é o seu braço direito no financeiro. Ele registra entradas e saídas, lembra os clientes das cobranças, avisa sobre contas a pagar e entrega relatórios simples que mostram o lucro de verdade do mês.",
+        points: ["Fluxo de caixa sempre atualizado", "Lembretes de cobrança automáticos", "Alertas de contas a pagar", "Relatórios de lucro em linguagem simples"] },
+    ],
   },
   services: {
     tag: "O que fazemos",
@@ -42,7 +64,7 @@ const pt = {
   work: {
     tag: "Portfólio",
     title: ["Projetos que já", "*estão no ar"],
-    sub: "Alguns dos sites, sistemas e agentes que construímos. Arraste ou role para ver.",
+    sub: "Alguns dos sites e sistemas que construímos. Clique para abrir o projeto no ar.",
     view: "Ver projeto",
   },
   roi: {
@@ -73,7 +95,7 @@ const pt = {
   hole: { tag: "Complexidade zero", line: "Tudo o que é complexo, a gente absorve. Você recebe o resultado." },
   final: {
     tag: "O próximo passo",
-    title: ["Um universo de possibilidades", "*— já em movimento"],
+    title: ["Um universo de possibilidades", "*já em movimento"],
     sub: "Sites imersivos, SaaS e agentes de IA sob medida. Conte sua ideia e a gente responde com um plano.",
     cta: "Começar agora",
     cta2: "Mandar e-mail",
@@ -84,7 +106,7 @@ const pt = {
 };
 
 const en: typeof pt = {
-  nav: { links: ["Services", "Lab", "Work", "Contact"], cta: "Let's talk" },
+  nav: { links: ["Services", "Agents", "Work", "Contact"], cta: "Let's talk" },
   rail: ["Home", "DNA", "Services", "Focus", "Contact"],
   scroll: "Scroll to explore",
   hero: {
@@ -100,15 +122,37 @@ const en: typeof pt = {
     cards: [
       { n: "24/7", t: "AI agents", d: "They answer, qualify and execute while you sleep." },
       { n: "WebGL", t: "Immersive websites", d: "3D experiences that make a brand memorable." },
-      { n: "06", t: "Projects in portfolio", d: "Websites, SaaS and agents live and running." },
+      { n: "05", t: "Projects in portfolio", d: "Websites and SaaS live and running." },
     ],
   },
   growth: {
     tag: "Intelligence · Creation · Evolution",
-    title: ["Everything revolves around", "one thing — your", "*growth"],
+    title: ["Everything revolves around", "one thing: your", "*growth"],
     body: "Every website, agent and automation we ship has a single goal: help your business sell more and work less.",
     cta: "Chat on WhatsApp",
     cta2: "Our services",
+  },
+  agents: {
+    tag: "Opus Nex Agents",
+    title: ["Meet the team", "*that never sleeps"],
+    sub: "Three AI agents ready to join your operation. Click each one to see what it does.",
+    open: "See what it does",
+    close: "Close",
+    cta: "I want this agent",
+    items: [
+      { id: "milo", name: "Milo", role: "WhatsApp assistant", color: "#38e27b", img: "/agents/milo.webp",
+        short: "Answers, qualifies and books on WhatsApp, around the clock.",
+        text: "Milo serves your customers on WhatsApp at any hour. He answers questions using your business information, understands what each person needs, qualifies the lead, books appointments and hands the chat to your team when a human is needed.",
+        points: ["24/7 service in your brand voice", "Lead qualification and booking", "Hands off to a human when needed", "History of every conversation"] },
+      { id: "postit", name: "Postit", role: "Marketing and content production", color: "#3d8bff", img: "/agents/postit.webp",
+        short: "Plans, writes and produces content for your social media.",
+        text: "Postit runs your content marketing. He builds the posting calendar, writes captions and scripts, creates carousels and reels from your ideas and keeps your brand identity in everything he publishes.",
+        points: ["Monthly content calendar", "Captions, scripts and carousels", "Reels from a simple brief", "Always on brand"] },
+      { id: "adam", name: "Adam", role: "Finance agent", color: "#f1e6d2", img: "/agents/adam.webp",
+        short: "Keeps cash flow in order, collects on time and shows where the money goes.",
+        text: "Adam is your right hand in finance. He records income and expenses, reminds customers about payments, warns you about bills due and delivers simple reports that show the real profit of the month.",
+        points: ["Always up to date cash flow", "Automatic payment reminders", "Bills due alerts", "Profit reports in plain language"] },
+    ],
   },
   services: {
     tag: "What we do",
@@ -124,7 +168,7 @@ const en: typeof pt = {
   work: {
     tag: "Portfolio",
     title: ["Projects that are", "*already live"],
-    sub: "Some of the websites, systems and agents we've built. Scroll to see more.",
+    sub: "Some of the websites and systems we've built. Click to open the live project.",
     view: "View project",
   },
   roi: {
@@ -155,7 +199,7 @@ const en: typeof pt = {
   hole: { tag: "Zero complexity", line: "We absorb everything complex. You get the result." },
   final: {
     tag: "The next step",
-    title: ["A universe of possibilities", "*— already in motion"],
+    title: ["A universe of possibilities", "*already in motion"],
     sub: "Immersive websites, SaaS and custom AI agents. Tell us your idea and we'll reply with a plan.",
     cta: "Start now",
     cta2: "Send an e-mail",

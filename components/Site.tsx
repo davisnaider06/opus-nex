@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BRAND, WHATSAPP, EMAIL, INSTAGRAM, LINKEDIN, text, type Lang } from "@/content/site";
 import Roi from "./Roi";
+import Agents from "./Agents";
 import { v7 } from "@/content/v7";
 import { prefersReduced } from "@/lib/motion";
 
@@ -137,6 +138,7 @@ export default function Site({ lang }: { lang: Lang }) {
         gsap.from(".wcard", { y: 120, opacity: 0, rotate: 3, duration: 1.2, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: ".work", start: "top 70%" } });
         gsap.from(".work .w", { yPercent: 120, opacity: 0, filter: "blur(12px)", duration: 1.3, ease: "expo.out", stagger: 0.045, scrollTrigger: { trigger: ".work", start: "top 70%" } });
       }
+      gsap.fromTo(".agent-card", { y: 100, opacity: 0, rotate: (i) => (i - 1) * 3 }, { y: 0, opacity: 1, rotate: 0, duration: 1.2, ease: "expo.out", stagger: 0.12, immediateRender: false, scrollTrigger: { trigger: ".agent-card", start: "top 85%" } });
       gsap.fromTo(".svc", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.1, immediateRender: false, scrollTrigger: { trigger: ".svc", start: "top 85%" } });
       // hero: entrada no load (linhas sobem + desfoque), depois some com o scroll
       gsap.from(".hero .w", { yPercent: 120, opacity: 0, filter: "blur(14px)", rotateX: -60, duration: 1.6, ease: "expo.out", stagger: 0.06, delay: 0.5 });
@@ -206,7 +208,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <Mark /><span className="text-[12px] font-semibold tracking-[.2em]">OPUS<span className="text-cyan">.</span>NEX</span>
           </a>
           <div className="hidden items-center md:flex">
-            {t.nav.links.map((l) => <a key={l} href="#" className="rounded-full px-3.5 py-2 text-[13px] text-pure/70 transition-colors hover:bg-white/5 hover:text-pure">{l}</a>)}
+            {t.nav.links.map((l, i) => <a key={l} href={["#servicos", "#agentes", "#projetos", "#contato"][i]} className="rounded-full px-3.5 py-2 text-[13px] text-pure/70 transition-colors hover:bg-white/5 hover:text-pure">{l}</a>)}
           </div>
           <div className="mono mx-2 flex text-[11px]">
             <a href="/pt" hrefLang="pt-BR" onClick={() => setLang("pt")} className={`px-1 ${lang === "pt" ? "text-pure" : "text-tech"}`}>PT</a>
@@ -271,7 +273,7 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         {/* SERVIÇOS */}
-        <section data-dim data-hold="2" className="panel-sec relative px-6 py-[14vh] md:px-12">
+        <section id="servicos" data-dim data-hold="2" className="panel-sec relative px-6 py-[14vh] md:px-12">
           <div className="mx-auto max-w-[1300px]">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -300,8 +302,13 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* PORTFÓLIO — trilho horizontal */}
-        <section data-dim data-hold="2" className="work relative h-screen overflow-hidden">
+        {/* AGENTES */}
+        <section id="agentes" data-hold="2" data-dim className="panel-sec relative px-6 py-[14vh] md:px-12">
+          <Agents t={t.agents} title={<Lines lines={t.agents.title} />} waLink={wa} />
+        </section>
+
+        {/* PORTFÓLIO: trilho horizontal */}
+        <section id="projetos" data-dim data-hold="2" className="work relative h-screen overflow-hidden">
           <div className="flex h-full flex-col justify-center">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6 px-6 md:px-12">
               <div>
@@ -312,7 +319,7 @@ export default function Site({ lang }: { lang: Lang }) {
             </div>
             <div className="wtrack flex w-max gap-6 pl-6 pr-[10vw] md:pl-12">
               {works.map((w, i) => (
-                <a key={w.name} href={wa(`${t.final.msg} (${w.name})`)} target="_blank" rel="noopener" className="wcard group block w-[min(78vw,460px)] shrink-0">
+                <a key={w.name} href={w.url} {...(w.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="wcard group block w-[min(78vw,460px)] shrink-0">
                   <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/12" style={{ backgroundColor: w.hues[2] }}>
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `radial-gradient(circle at 25% 30%, ${w.hues[0]}, transparent 55%), radial-gradient(circle at 80% 75%, ${w.hues[1]}aa, transparent 50%), radial-gradient(circle at 60% 20%, #ffffff33, transparent 30%)` }} />
                     <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)", backgroundSize: "32px 32px" }} />
@@ -359,7 +366,7 @@ export default function Site({ lang }: { lang: Lang }) {
         <div className="h-[60vh]" aria-hidden="true" />
 
         {/* 4 — GALÁXIA / CTA final */}
-        <section data-hold="4" className="panel-sec relative h-[150vh]">
+        <section id="contato" data-hold="4" className="panel-sec relative h-[150vh]">
           <div className="sticky top-0 flex h-screen flex-col items-center px-6 pt-[17vh] text-center">
             <p className={`${tag} fade mb-5`}><span className="dot-cyan" />{t.final.tag}</p>
             <h2 className="head text-[clamp(40px,5.4vw,88px)] leading-[0.98]"><Lines lines={t.final.title} /></h2>
