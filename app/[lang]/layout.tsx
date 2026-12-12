@@ -10,7 +10,7 @@ import "../globals.css";
 const display = Silkscreen({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-display" });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans-dm" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-plex" });
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://exemplo.com";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://opusnex.com.br";
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));

@@ -1,9 +1,16 @@
 // Todo o texto do site. Campos [ENTRE COLCHETES] ainda são placeholders.
 export const BRAND = "Opus Nex";
-export const WHATSAPP = "5512982700051";
-export const EMAIL = "contato@exemplo.com"; // [E-MAIL DA OPUS NEX]
-export const INSTAGRAM = "https://instagram.com/"; // [INSTAGRAM DA OPUS NEX]
-export const LINKEDIN = "https://linkedin.com/"; // [LINKEDIN DA OPUS NEX]
+// WHATSAPP é o número usado nos botões e no formulário; PHONES aparece no rodapé e na política
+export const WHATSAPP = "5512991015266";
+export const PHONES = ["5512991015266", "5512982700051"];
+export const EMAIL = "opus.nexx@gmail.com";
+export const INSTAGRAM = "https://instagram.com/opusnex.ai";
+export const INSTAGRAM_HANDLE = "@opusnex.ai";
+export const LINKEDIN = "https://linkedin.com/"; // [LINKEDIN DA OPUS NEX] (fora do rodapé até existir)
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://opusnex.com.br";
+
+// 5512991015266 -> (12) 99101-5266
+export const fmtPhone = (n: string) => `(${n.slice(2, 4)}) ${n.slice(4, 9)}-${n.slice(9)}`;
 
 export type Lang = "pt" | "en";
 export const langs: Lang[] = ["pt", "en"];

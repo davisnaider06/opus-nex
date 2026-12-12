@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BRAND, WHATSAPP, EMAIL, INSTAGRAM, LINKEDIN, text, type Lang } from "@/content/site";
+import { BRAND, WHATSAPP, PHONES, EMAIL, INSTAGRAM, INSTAGRAM_HANDLE, fmtPhone, text, type Lang } from "@/content/site";
 import Roi from "./Roi";
 import Agents from "./Agents";
 import { v7 } from "@/content/v7";
@@ -381,10 +381,13 @@ export default function Site({ lang }: { lang: Lang }) {
               <div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-4">
                 <span className="flex items-center gap-2"><Mark /><span className="text-[12px] font-semibold tracking-[.2em]">OPUS<span className="text-cyan">.</span>NEX</span></span>
                 <p className="mono text-[11px] uppercase tracking-[.2em] text-tech">{t.final.slogan}</p>
-                <div className="flex gap-6 text-[12px] text-tech">
-                  <a href={wa(t.final.msg)} target="_blank" rel="noopener" className="hover:text-pure">WhatsApp</a>
-                  <a href={INSTAGRAM} target="_blank" rel="noopener" className="hover:text-pure">Instagram</a>
-                  <a href={LINKEDIN} target="_blank" rel="noopener" className="hover:text-pure">LinkedIn</a>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-tech">
+                  {PHONES.map((n) => (
+                    <a key={n} href={`https://wa.me/${n}?text=${encodeURIComponent(t.final.msg)}`} target="_blank" rel="noopener" className="hover:text-pure">WhatsApp {fmtPhone(n)}</a>
+                  ))}
+                  <a href={INSTAGRAM} target="_blank" rel="noopener" className="hover:text-pure">{INSTAGRAM_HANDLE}</a>
+                  <a href={`mailto:${EMAIL}`} className="hover:text-pure">{EMAIL}</a>
+                  <a href={`/${lang}/privacidade`} className="hover:text-pure">{lang === "en" ? "Privacy" : "Privacidade"}</a>
                 </div>
               </div>
               <p className="mono mx-auto mt-2 max-w-[1300px] text-[11px] text-tech">© {new Date().getFullYear()} {BRAND}. {t.final.rights}</p>
