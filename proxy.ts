@@ -8,4 +8,4 @@ export function proxy(req: NextRequest) {
   const lang = cookie && langs.includes(cookie) ? cookie : accept.toLowerCase().startsWith("en") ? "en" : "pt";
   return NextResponse.redirect(new URL(`/${lang}${pathname === "/" ? "" : pathname}`, req.url));
 }
-export const config = { matcher: ["/((?!_next|api|form|.*\\..*|sitemap.xml|robots.txt|llms.txt).*)"] };
+export const config = { matcher: ["/((?!_next|api|form|interno|.*\\..*|sitemap.xml|robots.txt|llms.txt).*)"] };
