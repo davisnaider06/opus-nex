@@ -5,7 +5,7 @@ import { calculadoraHtml } from "@/lib/interno/calculadora-html";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  if (!lerSessao(req.cookies.get(COOKIE)?.value)) {
+  if (!(await lerSessao(req.cookies.get(COOKIE)?.value))) {
     return NextResponse.redirect(new URL("/interno", req.url));
   }
   return new NextResponse(calculadoraHtml, {
