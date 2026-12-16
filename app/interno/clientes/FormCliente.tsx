@@ -2,7 +2,7 @@
 
 import { useActionState, useState, type ReactNode } from "react";
 import { salvarCliente, type Estado } from "./acoes";
-import { DIAS, PRODUTOS, STATUS, fichaFormVazia, slugDe, type ClienteForm, type FichaForm } from "@/lib/interno/ficha";
+import { DIAS, NOME_SECRETARIA, PRODUTOS, STATUS, fichaFormVazia, slugDe, type ClienteForm, type FichaForm } from "@/lib/interno/ficha";
 
 const campo = "mt-1 block w-full rounded-lg border border-line bg-ink px-3 py-2.5 text-base text-pure outline-none focus:border-cyan";
 const rotulo = "block text-sm text-tech";
@@ -124,11 +124,7 @@ export function FormCliente({ inicial, novo }: { inicial: ClienteForm; novo: boo
 
       {ficha && (
         <>
-          <Secao titulo="Secretária no WhatsApp" sub="O que o agente vai usar para atender. Pode salvar incompleto e publicar depois.">
-            <label className={rotulo}>
-              Nome da secretária
-              <input className={campo} value={ficha.agent_name} onChange={(ev) => setFicha("agent_name", ev.target.value)} />
-            </label>
+          <Secao titulo={`Secretária no WhatsApp (${NOME_SECRETARIA})`} sub="O que a secretária vai usar para atender. Pode salvar incompleto e publicar depois.">
             <label className={rotulo}>
               WhatsApp de quem atende quando o bot transfere
               <input className={campo} inputMode="tel" placeholder="5512999998888" value={ficha.owner_whatsapp} onChange={(ev) => setFicha("owner_whatsapp", ev.target.value)} />
