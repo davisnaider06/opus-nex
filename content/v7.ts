@@ -36,9 +36,9 @@ const pt = {
     close: "Fechar",
     cta: "Quero esse agente",
     items: [
-      { id: "milo", name: "Milo", role: "Atendente no WhatsApp", color: "#38e27b", img: "/agents/milo.webp",
+      { id: "milo", name: "Stella", role: "Atendente no WhatsApp", color: "#38e27b", img: "/agents/milo.webp",
         short: "Responde, qualifica e agenda no WhatsApp, 24 horas por dia.",
-        text: "O Milo atende seus clientes no WhatsApp a qualquer hora. Ele responde dúvidas com base nas informações do seu negócio, entende o que a pessoa precisa, qualifica o lead, agenda horários e passa a conversa para alguém do time quando precisa de um humano.",
+        text: "A Stella atende seus clientes no WhatsApp a qualquer hora. Ela responde dúvidas com base nas informações do seu negócio, entende o que a pessoa precisa, qualifica o lead, agenda horários e passa a conversa para alguém do time quando precisa de um humano.",
         points: ["Atendimento 24/7 com o tom da sua marca", "Qualificação de leads e agendamento", "Passa para um humano quando precisa", "Histórico de cada conversa"] },
       { id: "postit", name: "Postit", role: "Marketing e produção de conteúdo", color: "#3d8bff", img: "/agents/postit.webp",
         short: "Planeja, escreve e produz conteúdo para as suas redes.",
@@ -140,9 +140,9 @@ const en: typeof pt = {
     close: "Close",
     cta: "I want this agent",
     items: [
-      { id: "milo", name: "Milo", role: "WhatsApp assistant", color: "#38e27b", img: "/agents/milo.webp",
+      { id: "milo", name: "Stella", role: "WhatsApp assistant", color: "#38e27b", img: "/agents/milo.webp",
         short: "Answers, qualifies and books on WhatsApp, around the clock.",
-        text: "Milo serves your customers on WhatsApp at any hour. He answers questions using your business information, understands what each person needs, qualifies the lead, books appointments and hands the chat to your team when a human is needed.",
+        text: "Stella serves your customers on WhatsApp at any hour. She answers questions using your business information, understands what each person needs, qualifies the lead, books appointments and hands the chat to your team when a human is needed.",
         points: ["24/7 service in your brand voice", "Lead qualification and booking", "Hands off to a human when needed", "History of every conversation"] },
       { id: "postit", name: "Postit", role: "Marketing and content production", color: "#3d8bff", img: "/agents/postit.webp",
         short: "Plans, writes and produces content for your social media.",
