@@ -27,12 +27,14 @@ export type Ficha = {
   health: boolean;
 };
 
+// Decisao do Davi (16/12/2026): a secretaria se chama Stella em todos os clientes.
+export const NOME_SECRETARIA = "Stella";
+
 export const DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"];
 
 export type Dia = { aberto: boolean; abre1: string; fecha1: string; abre2: string; fecha2: string };
 
 export type FichaForm = {
-  agent_name: string;
   owner_whatsapp: string;
   channel: "meta" | "twilio";
   twilio_from: string;
@@ -57,7 +59,6 @@ const diaUtil: Dia = { aberto: true, abre1: "09:00", fecha1: "12:00", abre2: "13
 const fechado: Dia = { aberto: false, abre1: "", fecha1: "", abre2: "", fecha2: "" };
 
 export const fichaFormVazia = (): FichaForm => ({
-  agent_name: "Milo",
   owner_whatsapp: "",
   channel: "twilio",
   twilio_from: "",
@@ -107,7 +108,7 @@ export function montarFicha(f: FichaForm, base: { slug: string; name: string; ni
     slug: base.slug,
     name: base.name,
     niche: base.niche || "outro",
-    agent_name: f.agent_name.trim() || "Milo",
+    agent_name: NOME_SECRETARIA,
     timezone: "America/Sao_Paulo",
     slot_step_min: Number(f.slot_step_min) || 30,
     min_notice_min: Number(f.min_notice_min) || 0,
@@ -139,7 +140,6 @@ export function montarFicha(f: FichaForm, base: { slug: string; name: string; ni
 /** Ficha gravada -> formulario (para editar). */
 export function fichaParaForm(x: Ficha): FichaForm {
   return {
-    agent_name: x.agent_name,
     owner_whatsapp: x.owner_whatsapp ?? "",
     channel: x.channel,
     twilio_from: x.twilio_from ?? "",
