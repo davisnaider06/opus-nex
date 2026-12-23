@@ -194,7 +194,9 @@ function Stars() {
 
 export default function Cosmos() {
   return (
-    <Canvas className="!fixed inset-0" dpr={[1, 1.75]} camera={{ position: [0, 0, 8], fov: 45 }} gl={{ antialias: false, powerPreference: "high-performance" }}>
+    // altura em lvh: a cena não muda de tamanho quando a barra do navegador do celular some/aparece
+    <div className="fixed inset-x-0 top-0 h-[100lvh]">
+    <Canvas dpr={window.innerWidth < 768 ? [1, 1.25] : [1, 1.75]} camera={{ position: [0, 0, 8], fov: 45 }} gl={{ antialias: false, powerPreference: "high-performance" }}>
       <color attach="background" args={["#05060a"]} />
       <Stars />
       <Particles />
@@ -203,5 +205,6 @@ export default function Cosmos() {
         <Vignette eskil={false} offset={0.25} darkness={0.75} />
       </EffectComposer>
     </Canvas>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WHATSAPP, type Lang } from "@/content/site";
 import { revops } from "@/content/revops";
-import { prefersReduced } from "@/lib/motion";
+import { isSwipe, prefersReduced } from "@/lib/motion";
 
 const wa = (m: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 const ACC = "#8f7bff"; // roxo do RevOps, com o ciano da Opus Nex como apoio
@@ -34,7 +34,7 @@ export default function Revops({ lang }: { lang: Lang }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = prefersReduced();
-    const lenis = reduced ? null : new Lenis({ lerp: 0.08 });
+    const lenis = isSwipe() ? null : new Lenis({ lerp: 0.08 });
     const raf = (tm: number) => lenis?.raf(tm * 1000);
     if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0); }
     const ctx = gsap.context(() => {

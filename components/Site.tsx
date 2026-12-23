@@ -8,7 +8,7 @@ import { BRAND, WHATSAPP, PHONES, EMAIL, INSTAGRAM, INSTAGRAM_HANDLE, fmtPhone, 
 import Roi from "./Roi";
 import Agents from "./Agents";
 import { v7 } from "@/content/v7";
-import { prefersReduced } from "@/lib/motion";
+import { isSwipe } from "@/lib/motion";
 
 const Cosmos = dynamic(() => import("./Cosmos"), { ssr: false });
 const wa = (m: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
@@ -74,11 +74,12 @@ export default function Site({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const reduced = prefersReduced();
-    const lenis = reduced ? null : new Lenis({ lerp: 0.08 });
+    const swipe = isSwipe();
+    const lenis = swipe ? null : new Lenis({ lerp: 0.08 });
+    const raf = (tm: number) => lenis?.raf(tm * 1000);
     if (lenis) {
       lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((tm) => lenis.raf(tm * 1000));
+      gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
     }
 
@@ -124,13 +125,16 @@ export default function Site({ lang }: { lang: Lang }) {
     gsap.ticker.add(extra);
     measure(); tick();
     gsap.ticker.add(tick);
-    const onResize = () => { measure(); ScrollTrigger.refresh(); };
+    // no celular a barra do navegador some/aparece ao rolar e dispara resize só de altura:
+    // recalcular o scroll nessa hora fazia a página pular. Só recalcula quando a largura muda.
+    let lastW = innerWidth;
+    const onResize = () => { if (swipe && innerWidth === lastW) return; lastW = innerWidth; measure(); ScrollTrigger.refresh(); };
     addEventListener("resize", onResize);
 
     const ctx = gsap.context(() => {
       // portfólio: pin + trilho horizontal, com leve inclinação pela velocidade
       const track = document.querySelector<HTMLElement>(".wtrack");
-      if (track && !reduced) {
+      if (track && !swipe) {
         const dist = () => track.scrollWidth - innerWidth + 48;
         const skew = gsap.quickTo(".wcard", "skewX", { duration: 0.5, ease: "power3.out" });
         gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".work", pin: true, scrub: 1, start: "top top", end: () => "+=" + dist() * 1.1, invalidateOnRefresh: true,
@@ -138,7 +142,7 @@ export default function Site({ lang }: { lang: Lang }) {
         gsap.from(".wcard", { y: 120, opacity: 0, rotate: 3, duration: 1.2, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: ".work", start: "top 70%" } });
         gsap.from(".work .w", { yPercent: 120, opacity: 0, filter: "blur(12px)", duration: 1.3, ease: "expo.out", stagger: 0.045, scrollTrigger: { trigger: ".work", start: "top 70%" } });
       }
-      gsap.fromTo(".agent-card", { y: 100, opacity: 0, rotate: (i) => (i - 1) * 3 }, { y: 0, opacity: 1, rotate: 0, duration: 1.2, ease: "expo.out", stagger: 0.12, immediateRender: false, scrollTrigger: { trigger: ".agent-card", start: "top 85%" } });
+      gsap.fromTo(".agent-card", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out", stagger: 0.1, immediateRender: false, scrollTrigger: { trigger: ".agent-card", start: "top 85%" } });
       gsap.fromTo(".svc", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.1, immediateRender: false, scrollTrigger: { trigger: ".svc", start: "top 85%" } });
       // hero: entrada no load (linhas sobem + desfoque), depois some com o scroll
       gsap.from(".hero .w", { yPercent: 120, opacity: 0, filter: "blur(14px)", rotateX: -60, duration: 1.6, ease: "expo.out", stagger: 0.06, delay: 0.5 });
@@ -154,8 +158,7 @@ export default function Site({ lang }: { lang: Lang }) {
         ScrollTrigger.create({ trigger: sec, start: "top 45%", end: "bottom 60%", onEnter: () => tl.play(), onLeave: () => tl.reverse(), onEnterBack: () => tl.play(), onLeaveBack: () => tl.reverse() });
       });
 
-      ScrollTrigger.addEventListener("refresh", measure);
-      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+            document.fonts?.ready.then(() => ScrollTrigger.refresh());
       // contadores numéricos dos cards
       gsap.utils.toArray<HTMLElement>(".count").forEach((el) => {
         const to = el.dataset.to || ""; const num = parseInt(to, 10);
@@ -178,13 +181,14 @@ export default function Site({ lang }: { lang: Lang }) {
         gsap.to(c, { opacity: 0, ease: "none", scrollTrigger: { trigger: ".dna", start: "bottom 75%", end: "bottom 45%", scrub: true } });
       });
     }, root);
+    ScrollTrigger.addEventListener("refresh", measure);
 
-    return () => { ctx.revert(); gsap.ticker.remove(tick); gsap.ticker.remove(extra); removeEventListener("pointermove", onMove); removeEventListener("resize", onResize); lenis?.destroy(); };
+    return () => { ctx.revert(); ScrollTrigger.removeEventListener("refresh", measure); gsap.ticker.remove(raf); gsap.ticker.remove(tick); gsap.ticker.remove(extra); removeEventListener("pointermove", onMove); removeEventListener("resize", onResize); lenis?.destroy(); };
   }, []);
 
   const setLang = (l: Lang) => { document.cookie = `lang=${l};path=/;max-age=31536000`; };
-  const btnPri = "mag shine inline-block rounded-full bg-pure px-7 py-3.5 text-[14px] font-semibold text-ink shadow-[0_0_0_rgba(0,194,255,0)] transition-shadow hover:shadow-[0_0_40px_rgba(0,194,255,.6)]";
-  const btnSec = "mag inline-block rounded-full border border-white/20 bg-white/[.05] px-7 py-3.5 text-[14px] font-medium text-pure backdrop-blur-md transition-colors hover:border-cyan hover:bg-cyan/10";
+  const btnPri = "mag shine inline-block whitespace-nowrap rounded-full bg-pure px-5 sm:px-7 py-3.5 text-[14px] font-semibold text-ink shadow-[0_0_0_rgba(0,194,255,0)] transition-shadow hover:shadow-[0_0_40px_rgba(0,194,255,.6)]";
+  const btnSec = "mag inline-block whitespace-nowrap rounded-full border border-white/20 bg-white/[.05] px-5 sm:px-7 py-3.5 text-[14px] font-medium text-pure backdrop-blur-md transition-colors hover:border-cyan hover:bg-cyan/10";
   const tag = "mono chip text-[11px] uppercase tracking-[.22em] text-pure/80";
 
   return (
@@ -204,8 +208,8 @@ export default function Site({ lang }: { lang: Lang }) {
       {/* nav em pílula centralizada */}
       <header className="navpill fixed inset-x-0 top-5 z-50 flex justify-center px-4">
         <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0b0d12]/55 p-1.5 pl-4 shadow-[0_8px_40px_rgba(0,0,0,.4)] backdrop-blur-xl">
-          <a href={`/${lang}`} className="mr-4 flex items-center gap-2" aria-label={BRAND}>
-            <Mark /><span className="text-[12px] font-semibold tracking-[.2em]">OPUS<span className="text-cyan">.</span>NEX</span>
+          <a href={`/${lang}`} className="mr-1 flex items-center gap-2 sm:mr-4" aria-label={BRAND}>
+            <Mark /><span className="text-[12px] font-semibold tracking-[.2em] max-[359px]:hidden">OPUS<span className="text-cyan">.</span>NEX</span>
           </a>
           <div className="hidden items-center md:flex">
             {t.nav.links.map((l, i) => <a key={l} href={["#servicos", "#agentes", "#projetos", "#contato"][i]} className="rounded-full px-3.5 py-2 text-[13px] text-pure/70 transition-colors hover:bg-white/5 hover:text-pure">{l}</a>)}
@@ -220,17 +224,17 @@ export default function Site({ lang }: { lang: Lang }) {
 
       <main className="relative z-20">
         {/* 0 — HERO / esfera */}
-        <section data-hold="0" className="hero relative flex h-screen items-center justify-center px-6 text-center">
+        <section data-hold="0" className="hero relative flex h-screen items-center justify-center px-6 text-center swipe:h-auto swipe:min-h-screen swipe:py-24">
           <div className="inner max-w-[54rem]">
             <p className={`${tag} fade mb-7`}><span className="dot-cyan" />{t.hero.tag}</p>
             <h1 className="head text-[clamp(44px,6.6vw,108px)] leading-[0.98]" style={{ perspective: "800px" }}><Lines lines={t.hero.title} /></h1>
             <p className="fade mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pure/75">{t.hero.sub}</p>
             <div className="fade mt-8 flex justify-center gap-3">
               <a href="/form" className={btnPri}>{t.hero.cta}</a>
-              <a href="#" className={btnSec}>{t.hero.cta2}</a>
+              <a href="#projetos" className={btnSec}>{t.hero.cta2}</a>
             </div>
           </div>
-          <div className="fade absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+          <div className="fade absolute bottom-8 left-1/2 flex [@media(max-height:760px)]:hidden -translate-x-1/2 flex-col items-center gap-3">
             <span className="mono text-[10px] uppercase tracking-[.25em] text-tech">{t.scroll}</span>
             <span className="relative h-12 w-px overflow-hidden bg-white/10"><span className="scroll-line absolute inset-0 bg-cyan" /></span>
           </div>
@@ -243,7 +247,7 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="sticky top-0 flex h-screen items-center px-6 md:px-12" style={{ perspective: "1200px" }}>
             <div className="max-w-[20rem] self-start pt-28 md:self-auto md:pt-0">
               <p className={`${tag} fade mb-5 `}><span className="dot-cyan" />{t.dna.tag}</p>
-              <h2 className="head text-[clamp(32px,3.4vw,54px)] leading-[1.02] [filter:drop-shadow(0_2px_16px_rgba(0,0,0,.9))]"><Lines lines={t.dna.title} /></h2>
+              <h2 className="head text-[clamp(27px,3.4vw,54px)] leading-[1.02] [filter:drop-shadow(0_2px_16px_rgba(0,0,0,.9))]"><Lines lines={t.dna.title} /></h2>
             </div>
             {t.dna.cards.map((c, i) => (
               <GlassCard key={c.t} c={c} className={["right-[8%] top-[40%] md:top-[20%]", "left-[30%] top-[60%] hidden md:block", "right-[14%] top-[66%] md:top-[62%]"][i]} />
@@ -265,7 +269,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 <p className="fade max-w-[24rem] text-[17px] leading-relaxed text-pure/75">{t.growth.body}</p>
                 <div className="fade mt-7 flex flex-wrap gap-3">
                   <a href={wa(t.final.msg)} target="_blank" rel="noopener" className={btnPri}>{t.growth.cta}</a>
-                  <a href="#" className={btnSec}>{t.growth.cta2}</a>
+                  <a href="#servicos" className={btnSec}>{t.growth.cta2}</a>
                 </div>
               </div>
             </div>
@@ -308,7 +312,7 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         {/* PORTFÓLIO: trilho horizontal */}
-        <section id="projetos" data-dim data-hold="2" className="work relative h-screen overflow-hidden">
+        <section id="projetos" data-dim data-hold="2" className="work relative h-screen overflow-hidden swipe:h-auto swipe:py-[14vh]">
           <div className="flex h-full flex-col justify-center">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6 px-6 md:px-12">
               <div>
@@ -317,9 +321,9 @@ export default function Site({ lang }: { lang: Lang }) {
               </div>
               <p className="max-w-[22rem] text-[15px] text-pure/65">{t.work.sub}</p>
             </div>
-            <div className="wtrack flex w-max gap-6 pl-6 pr-[10vw] md:pl-12">
+            <div className="wtrack flex w-max gap-6 pl-6 pr-[10vw] md:pl-12 swipe:w-full swipe:snap-x swipe:snap-mandatory swipe:scroll-px-6 swipe:overflow-x-auto swipe:pr-6 swipe:[scrollbar-width:none]">
               {works.map((w, i) => (
-                <a key={w.name} href={w.url} {...(w.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="wcard group block w-[min(78vw,460px)] shrink-0">
+                <a key={w.name} href={w.url} {...(w.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="wcard group block w-[min(78vw,460px)] shrink-0 swipe:snap-start">
                   <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-white/12" style={{ backgroundColor: w.hues[2] }}>
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `radial-gradient(circle at 25% 30%, ${w.hues[0]}, transparent 55%), radial-gradient(circle at 80% 75%, ${w.hues[1]}aa, transparent 50%), radial-gradient(circle at 60% 20%, #ffffff33, transparent 30%)` }} />
                     <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)", backgroundSize: "32px 32px" }} />
@@ -366,18 +370,18 @@ export default function Site({ lang }: { lang: Lang }) {
         <div className="h-[60vh]" aria-hidden="true" />
 
         {/* 4 — GALÁXIA / CTA final */}
-        <section id="contato" data-hold="4" className="panel-sec relative h-[150vh]">
-          <div className="sticky top-0 flex h-screen flex-col items-center px-6 pt-[17vh] text-center">
+        <section id="contato" data-hold="4" className="panel-sec relative h-[150vh] swipe:h-auto">
+          <div className="sticky top-0 flex h-screen flex-col items-center px-6 pt-[17vh] text-center swipe:relative swipe:h-auto swipe:min-h-screen swipe:pt-28">
             <p className={`${tag} fade mb-5`}><span className="dot-cyan" />{t.final.tag}</p>
             <h2 className="head text-[clamp(40px,5.4vw,88px)] leading-[0.98]"><Lines lines={t.final.title} /></h2>
-            <div className="mt-auto pb-[26vh] md:pb-[17vh]">
+            <div className="mt-auto pb-[17vh] swipe:pt-[24vh] swipe:pb-12">
               <p className="fade mx-auto max-w-[30rem] text-[16px] leading-relaxed text-pure/75">{t.final.sub}</p>
               <div className="fade mt-6 flex justify-center gap-3">
                 <a href="/form" className={btnPri}>{t.final.cta}</a>
                 <a href={`mailto:${EMAIL}`} className={btnSec}>{t.final.cta2}</a>
               </div>
             </div>
-            <footer className="absolute inset-x-0 bottom-0 border-t border-white/10 px-6 py-5 text-left md:px-12">
+            <footer className="absolute inset-x-0 bottom-0 border-t border-white/10 swipe:relative swipe:-mx-6 swipe:self-stretch px-6 py-5 text-left md:px-12">
               <div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-4">
                 <span className="flex items-center gap-2"><Mark /><span className="text-[12px] font-semibold tracking-[.2em]">OPUS<span className="text-cyan">.</span>NEX</span></span>
                 <p className="mono text-[11px] uppercase tracking-[.2em] text-tech">{t.final.slogan}</p>
